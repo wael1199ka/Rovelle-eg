@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rovelle Store – عطور فاخرة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+body{font-family:'Cairo',sans-serif;direction:rtl;background:#fff;color:#222;scroll-behavior:smooth;margin:0;padding:0;}
+header{display:flex;justify-content:space-between;align-items:center;padding:15px 40px;background:#000;color:#d4af37;position:sticky;top:0;z-index:100;}
+.logo{font-weight:700;font-size:24px;}
+nav a{text-decoration:none;color:#d4af37;margin:0 15px;font-weight:600;}
+nav a:hover{color:#f5e2a9;}
+section{padding:60px 20px;}
+h2{color:#000;text-align:center;margin-bottom:40px;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px;}
+.card{border-radius:12px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,0.1);text-align:center;background:#fff;padding-bottom:15px;position:relative;}
+.card img{width:100%;height:250px;object-fit:cover;background:#eee;margin-bottom:10px;border-radius:12px;}
+.card h3{font-weight:700;margin-bottom:5px;}
+.card p{color:#555;font-size:14px;margin-bottom:10px;}
+.card select{margin-bottom:10px;padding:5px;border-radius:6px;border:1px solid #ccc;font-weight:600;}
+.card a{display:inline-block;padding:8px 15px;background:#d4af37;color:#000;border-radius:6px;text-decoration:none;font-weight:700;margin-bottom:10px;cursor:pointer;}
+.card a:hover{background:#f5e2a9;}
+.tabs{display:flex;justify-content:center;margin-bottom:40px;gap:20px;}
+.tab-button{padding:10px 20px;background:#000;color:#d4af37;border:none;font-weight:700;cursor:pointer;border-radius:6px;}
+.tab-button.active{background:#d4af37;color:#000;}
+.tab-content{display:none;}
+.tab-content.active{display:grid;}
+#perfumePage{display:none;padding:60px 20px;}
+#perfumePage img{width:300px;height:300px;object-fit:cover;margin-bottom:15px;}
+#backBtn{margin-bottom:30px;display:inline-block;padding:10px 20px;background:#000;color:#d4af37;border-radius:6px;text-decoration:none;cursor:pointer;}
+#backBtn:hover{background:#d4af37;color:#000;}
+.top-brand{text-align:center;margin-bottom:30px;}
+.top-brand h1{color:#d4af37;font-size:36px;margin-bottom:10px;font-weight:800;}
+.top-brand p{color:#000;font-size:18px;}
+#orderNowBtn{display:inline-block;padding:10px 20px;background:#25D366;color:#fff;border-radius:6px;text-decoration:none;font-weight:700;cursor:pointer;margin-top:15px;}
+.contact-form{max-width:500px;margin:0 auto;text-align:right;}
+.contact-form label{display:block;margin-bottom:5px;font-weight:600;}
+.contact-form input, .contact-form textarea{width:100%;padding:10px;margin-bottom:15px;border-radius:6px;border:1px solid #ccc;font-size:14px;}
+.contact-form button{background:#25D366;color:#fff;padding:10px 20px;border:none;border-radius:6px;font-weight:700;cursor:pointer;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Rovelle Store</div>
+  <nav>
+    <a href="#home">الرئيسية</a>
+    <a href="#products">منتجاتنا</a>
+    <a href="#contact">تواصل معنا</a>
+  </nav>
+</header>
+
+<!-- الصفحة الرئيسية -->
+<section id="home">
+  <div class="top-brand">
+    <h1>ROVELLE</h1>
+    <p>عطور تعبر عن حضورك</p>
+  </div>
+  <h2>TOP 5 BEST SELLER</h2>
+  <div class="grid" id="bestSellersGrid">
+    <!-- سيتم توليد البطاقات تلقائياً -->
+  </div>
+</section>
+
+<!-- قسم المنتجات -->
+<section id="products">
+  <h2>منتجاتنا</h2>
+  <div class="tabs">
+    <button class="tab-button active" onclick="openTab('mens')">رجالي</button>
+    <button class="tab-button" onclick="openTab('womens')">حريمي</button>
+    <button class="tab-button" onclick="openTab('unisex')">يونيسكس</button>
+  </div>
+
+  <div id="mens" class="tab-content active">
+    <div class="grid" id="mensGrid"></div>
+  </div>
+  <div id="womens" class="tab-content">
+    <div class="grid" id="womensGrid"></div>
+  </div>
+  <div id="unisex" class="tab-content">
+    <div class="grid" id="unisexGrid"></div>
+  </div>
+</section>
+
+<!-- صفحة تفاصيل العطر -->
+<section id="perfumePage">
+  <a id="backBtn" onclick="closePerfumePage()">العودة</a>
+  <h2 id="perfumeTitle">اسم العطر</h2>
+  <img id="perfumeImage" src="" alt="Perfume Image">
+  <p id="perfumeDescription">وصف العطر</p>
+  <p id="perfumeNotes">مكونات العطر</p>
+  <a id="orderNowBtn" href="https://wa.me/201019737612?text=مرحبا، أرغب بطلب العطر" target="_blank">اطلب الآن</a>
+</section>
+
+<!-- قسم تواصل معنا -->
+<section id="contact">
+  <h2 style="text-align:center;">تواصل معنا</h2>
+  <div class="contact-form">
+    <label>الاسم:</label>
+    <input type="text" id="name" placeholder="اكتب اسمك">
+    <label>رقم الهاتف:</label>
+    <input type="text" id="phone" placeholder="رقم الهاتف">
+    <label>رسالتك:</label>
+    <textarea id="message" rows="5" placeholder="اكتب رسالتك"></textarea>
+    <button id="sendMsgBtn">أرسل عبر واتساب</button>
+  </div>
+</section>
+
+<script>
+// ===== بيانات العطور =====
+const perfumesData = {
+  mens: [
+    { name:"Sauvage Dior", image:"https://i.ibb.co/7NGtY567/photo-2025-11-13-16-43-40.jpg" },
+    { name:"Creed Aventus", image:"https://i.ibb.co/3mJ0Mqg2/photo-2025-11-04-14-58-09.jpg" },
+    { name:"Baccarat Rouge", image:"https://i.ibb.co/Kxs64sdk/547d40f90f16f80461ab357fe98459e3.jpg" },
+    { name:"212 Sexy", image:"https://i.ibb.co/TqM3VD8Q/807c9c5a60892687d6dc36600192828f.jpg" },
+    { name:"Tobacco Vanille", image:"https://i.ibb.co/20Rk1fgs/18b4fd46f22338ab42524a448f280d72.jpg" },
+    { name:"Black Orchid", image:"https://i.ibb.co/G4MT6Nrx/5da9c58bf0a0e1f0dd71f0b326ea8d5b.jpg" },
+    { name:"Dunhill Desire", image:"https://i.ibb.co/fVMGg7f0/1ba911c27abc467feee5062b6176cf14.jpg" },
+    { name:"Acqua di Giò", image:"https://i.ibb.co/qYh2LHZc/41c21487e2ceec1a88a7c5f0db7b345e.jpg" },
+    { name:"Voyage", image:"https://i.ibb.co/21NwkfVM/57ea3e5e27743a10d77b31a478365b5e.jpg" },
+    { name:"Invictus", image:"https://i.ibb.co/DfGqnh2n/27f735333b24cdd42be8982754cfaf70.jpg" },
+    { name:"BMW", image:"https://i.ibb.co/V0yvrDVN/bd007354c0b2935c0e84b0f90d4cc2e8.jpg" },
+    { name:"Black Afgano", image:"https://i.ibb.co/9m5m8TL6/6f1b5e1ff849887c1ce5c24b01f81e97.jpg" },
+    { name:"ERBA PURA", image:"https://i.ibb.co/XZ0PSmvQ/3349ce36d7a97efdf97f24f716e9956d.jpg" },
+    { name:"سكلبشر", image:"https://i.ibb.co/yFVpvq68/a8a580c328869329c7b125a648a4ec63.jpg" },
+    { name:"Silver Scent", image:"https://i.ibb.co/9kJ07HmS/photo-2025-11-04-14-57-58.jpg" },
+    { name:"VIP 212", image:"https://i.ibb.co/PvMb2Vm1/photo-2025-11-04-14-58-00.jpg" },
+    { name:"Bleu de Chanel", image:"https://i.ibb.co/Kn7gNcy/photo-2025-11-04-14-57-38.jpg" },
+    { name:"BLACK XS", image:"https://i.ibb.co/7NjbS0XY/d8753901a7cc2a510d125a6c03e7d021.jpg" },
+    { name:"Imperial Valley Gissah", image:"https://i.ibb.co/39R785vQ/photo-2025-11-04-14-57-50.jpg" },
+    { name:"هاكسنت", image:"https://i.ibb.co/TBr6QB1X/ad0203bd943de005e4c6c1aa096a8bf6.jpg" },
+    { name:"رالف رولين", image:"https://i.ibb.co/206gyjZy/photo-2025-11-04-14-57-53.jpg" },
+    { name:"بوم جام", image:"https://i.ibb.co/HpDMYBRy/4af2f40bb514cbd7ae84bbdc3acf9132.jpg" },
+    { name:"Mancera Roses Vanille", image:"https://i.ibb.co/nqZ7Hchw/photo-2025-11-04-14-58-02.jpg" },
+    { name:"Ultra Male Jean Paul Gaultier", image:"https://i.ibb.co/6czW5gpp/photo-2025-11-04-14-58-04.jpg" },
+    { name:"Stronger With You", image:"https://i.ibb.co/21rr10BK/photo-2025-11-04-14-57-55.jpg" },
+    { name:"خمرة", image:"https://i.ibb.co/wNFr4MJL/7f7e4abc250b28b807576a2dfb35ebc6.jpg" },
+    { name:"عود كلمات", image:"https://i.ibb.co/XZqRmN3L/c9476bee904f58400c94a260e8563817.jpg" },
+    { name:"عود مضاوي", image:"https://i.ibb.co/fdRcgL09/9d56772c337808f8fc4b2ad4f9aba96c.jpg" },
+    { name:"عود أبيض", image:"https://i.ibb.co/fY4r0my4/4d70a71357be4a239bc0f8117e8bef92.jpg" },
+    { name:"عود بوكيه", image:"https://i.ibb.co/mVpV0PS6/4bc22f9ad271aac0a050bfcddd1cb9b0.jpg" },
+    { name:"Black XS L’Exces", image:"https://i.ibb.co/hJBc6gnp/photo-2025-11-04-14-58-07.jpg" }
+  ],
+  womens: [
+    { name:"Scandal", image:"https://i.ibb.co/GN28VLS/2d32950a237d4488ab4c1cb7e5bab28a.jpg" },
+    { name:"Paris Hilton perfume", image:"https://i.ibb.co/3mDCvcNm/1eadb966285faa01c2d24289d2480bf6.jpg" },
+    { name:"Burberry Her", image:"https://i.ibb.co/WWWQ6MNQ/faf797487c941dc4f295b8700508c755.jpg" },
+    { name:"Crazy Love", image:"https://i.ibb.co/zzV02Sg/c2dc01a75034243b0a3015f1a779d039.jpg" },
+    { name:"Very Sexy Now", image:"https://i.ibb.co/s9fKfBrF/4fa9d1effceabd0939d1984585d08a19.jpg" },
+    { name:"Twilight Mauve", image:"https://i.ibb.co/JFmmZ6DW/f781dcf65e8bf622526035839f7c0a2b.jpg" },
+    { name:"Escada Moon Sparkle", image:"https://i.ibb.co/twMRF94z/508d138ec903fea1a236776cf5bcfed7.jpg" },
+    { name:"Olympéa", image:"https://i.ibb.co/HLQ5j8Rh/65e7f61e51665841f36323b0d33ccbf6.jpg" },
+    { name:"Love is Heavenly", image:"https://i.ibb.co/m5kRpHST/65766aeec68743a6211555ca3921409c.jpg" },
+    { name:"Si", image:"https://i.ibb.co/chWV6sG5/e02b448aed9bea31a511328b2c0b1eb8.jpg" },
+    { name:"Good Girl", image:"https://i.ibb.co/nqp67hZ3/62eb979fd171ee80d83c36b28c01701c.jpg" },
+    { name:"Escada Taj Sunset", image:"https://i.ibb.co/8n50tmqG/bd6cb196db9294d5c1f7520392172c8c.jpg" },
+    { name:"Victoria's Secret perfume", image:"https://i.ibb.co/S4zjcFjd/f0c6076d3cff4367b44075ecd833d609.jpg" },
+    { name:"مسك الرمان", image:"https://i.ibb.co/dw3W69gD/0aa144718f782eaae0c9b19296022900.jpg" },
+    { name:"مسك الطهارة", image:"https://i.ibb.co/m5NQXrCt/41d85b7791d111e7fa582cc25df16a8b.jpg" },
+    { name:"مسك الفراولة", image:"https://i.ibb.co/SDMWBNQ8/1673be7eb31df31122278108d4ea0acb.jpg" },
+    { name:"مسك البطيخ", image:"https://i.ibb.co/BmG7ZWg/d68fc74189c1d2c009742b2bafbb9cce.jpg" },
+    { name:"مسك باودر", image:"https://i.ibb.co/LDvtcSCD/304f53a730fa77389188e09ae30c5798.jpg" },
+    { name:"مسك رومانس", image:"https://i.ibb.co/ZzSRkZrV/2e84420ac410e826d6d46b2c7971955c.jpg" }
+  ],
+  unisex: [
+    { name:"Baccarat Rouge", image:"https://i.ibb.co/Kxs64sdk/547d40f90f16f80461ab357fe98459e3.jpg" },
+    { name:"212 Sexy", image:"https://i.ibb.co/MDhHSX91/82315ad47ddc9a42f7f0fd89bf2fd166.jpg" },
+    { name:"Bleu de Chanel", image:"https://i.ibb.co/Kn7gNcy/photo-2025-11-04-14-57-38.jpg" },
+    { name:"Scandal", image:"https://i.ibb.co/GN28VLS/2d32950a237d4488ab4c1cb7e5bab28a.jpg" },
+    { name:"Crazy Love", image:"https://i.ibb.co/zzV02Sg/c2dc01a75034243b0a3015f1a779d039.jpg" },
+    { name:"Very Sexy Now", image:"https://i.ibb.co/s9fKfBrF/4fa9d1effceabd0939d1984585d08a19.jpg" }
+  ],
+  bestSellers: [
+    { name:"Sauvage Dior", image:"https://i.ibb.co/7NGtY567/photo-2025-11-13-16-43-40.jpg" },
+    { name:"Creed Aventus", image:"https://i.ibb.co/3mJ0Mqg2/photo-2025-11-04-14-58-09.jpg" },
+    { name:"Baccarat Rouge", image:"https://i.ibb.co/Kxs64sdk/547d40f90f16f80461ab357fe98459e3.jpg" },
+    { name:"Black Opium", image:"https://i.ibb.co/BHBn3WS1/ac23e7748d55d0ba75fc7939b7f6fa33.jpg" },
+    { name:"212 Sexy", image:"https://i.ibb.co/MDhHSX91/82315ad47ddc9a42f7f0fd89bf2fd166.jpg" }
+  ]
+};
+
+// ===== توليد البطاقات تلقائياً =====
+function generateCards(category, containerId){
+  const container = document.getElementById(containerId);
+  perfumesData[category].forEach(p=>{
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <img src="${p.image}" alt="${p.name}">
+      <h3>${p.name}</h3>
+      <p>مكان للوصف والنوتات</p>
+      <label>اختر الحجم:</label>
+      <select><option value="30ml">30 مل</option><option value="50ml">50 مل</option><option value="100ml">100 مل</option></select>
+      <a onclick="openPerfumePage('${p.name}','${p.image}')">عرض العطر</a>
+    `;
+    container.appendChild(card);
+  });
+}
+
+// توليد البطاقات لكل الأقسام
+generateCards('bestSellers','bestSellersGrid');
+generateCards('mens','mensGrid');
+generateCards('womens','womensGrid');
+generateCards('unisex','unisexGrid');
+
+// ===== التابز =====
+let currentTab='mens';
+function openTab(tabId){
+  currentTab = tabId;
+  document.querySelectorAll('.tab-content').forEach(tc=>tc.classList.remove('active'));
+  document.querySelectorAll('.tab-button').forEach(tb=>tb.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  document.querySelector(`button[onclick="openTab('${tabId}')"]`).classList.add('active');
+}
+
+// ===== صفحة العطر =====
+function openPerfumePage(name,image){
+  document.getElementById('perfumePage').style.display='block';
+  document.querySelectorAll('.tab-content').forEach(tc=>tc.style.display='none');
+  document.getElementById('perfumeTitle').textContent=name;
+  document.getElementById('perfumeImage').src=image;
+  document.getElementById('perfumeDescription').textContent="وصف كامل للعطر "+name;
+  document.getElementById('perfumeNotes').textContent="المكونات الرئيسية للعطر "+name;
+  document.getElementById('orderNowBtn').href = `https://wa.me/201019737612?text=${encodeURIComponent("مرحبا، أرغب بطلب "+name)}`;
+}
+
+function closePerfumePage(){
+  document.getElementById('perfumePage').style.display='none';
+  document.querySelectorAll('.tab-content').forEach(tc=>tc.style.display='none');
+  document.getElementById(currentTab).classList.add('active');
+}
+
+// ===== تواصل معنا =====
+document.getElementById('sendMsgBtn').addEventListener('click', function(){
+  let name = document.getElementById('name').value.trim();
+  let phone = document.getElementById('phone').value.trim();
+  let msg = document.getElementById('message').value.trim();
+  
+  if(!name || !phone || !msg){
+    alert("رجاءً املأ كل الحقول!");
+    return;
+  }
+  
+  let fullMsg = `مرحبا، اسمي: ${name}\nرقم الهاتف: ${phone}\nالرسالة: ${msg}`;
+  window.open(`https://wa.me/201019737612?text=${encodeURIComponent(fullMsg)}`, '_blank');
+});
+</script>
+
+</body>
+</html>
